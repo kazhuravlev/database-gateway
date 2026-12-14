@@ -45,7 +45,7 @@ RUN CGO_ENABLED=1 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
 		-o /out/database-gateway \
 		./cmd/gateway
 
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 LABEL source=https://github.com/kazhuravlev/database-gateway
 
