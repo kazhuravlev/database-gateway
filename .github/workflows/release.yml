@@ -26,7 +26,27 @@ permissions:
   packages: write
 
 jobs:
+  verify-tag:
+    name: Verify tag is on the default branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check that the tagged commit belongs to the default branch
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          status=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${DEFAULT_BRANCH}...${GITHUB_SHA}" --jq .status)
+          echo "Tag ${GITHUB_REF_NAME} (${GITHUB_SHA}) is '${status}' relative to ${DEFAULT_BRANCH}"
+          if [ "${status}" != "behind" ] && [ "${status}" != "identical" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not point to a commit on ${DEFAULT_BRANCH}; refusing to release."
+            exit 1
+          fi
+
   release-artifacts:
+    needs: verify-tag
     name: Build Release Artifacts
     runs-on: ubuntu-latest
     steps:
@@ -65,6 +85,7 @@ jobs:
           CGO_ENABLED: 1
 
   docker-image:
+    needs: verify-tag
     name: Build amd64 image
     runs-on: ubuntu-latest
     steps:
