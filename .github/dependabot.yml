@@ -13,10 +13,6 @@ updates:
     directory: /
     allow:
       - dependency-type: all
-    # Goose still requires Interpolate and Env.Get, removed in interpolate v0.2.
-    ignore:
-      - dependency-name: github.com/mfridman/interpolate
-        versions: [">=0.2.0"]
     patterns: ["*"]
     multi-ecosystem-group: dependencies
 

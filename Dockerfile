@@ -22,7 +22,7 @@ RUN npm ci
 COPY frontend/ ./
 RUN npm run build
 
-FROM --platform=$TARGETPLATFORM golang:1.27.4-alpine AS builder
+FROM --platform=$TARGETPLATFORM golang:1.27.5-alpine AS builder
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -45,7 +45,7 @@ RUN CGO_ENABLED=1 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
 		-o /out/database-gateway \
 		./cmd/gateway
 
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 
 LABEL source=https://github.com/kazhuravlev/database-gateway
 
