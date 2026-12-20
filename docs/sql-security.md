@@ -65,6 +65,14 @@ operation may need review; grant only the operations the caller should have.
 Conflict assignments using `excluded.column` remain unsupported; they fail closed
 rather than being treated as a different physical table.
 
+Connections run with `search_path=pg_catalog, pg_temp`. Relations and allowlisted
+functions are qualified, but operators are still resolved through the search path,
+so operators defined by extensions installed in `public` or another schema are no
+longer found. PostgreSQL then falls back to a built-in operator through an implicit
+cast when one exists, without an error. For example, `citext_column = 'value'`
+becomes a case-sensitive `text` comparison. Queries against columns of
+extension-defined types need review after this change.
+
 Supported SQL remains the explicit corpus in `supported_queries_test.go`. CTEs,
 subqueries, set operations, SELECT INTO, locking, casts, arbitrary functions,
 window clauses and other unimplemented features are rejected. This change does
@@ -98,7 +106,7 @@ in-process gateway design.
 
 ## Verification and extension workflow
 
-CI runs normal/race tests against PostgreSQL 16.15 and two bounded fuzz campaigns.
+CI runs normal/race tests against PostgreSQL 16.16 and two bounded fuzz campaigns.
 The real PostgreSQL fixture creates uniquely named schemas, proves that hostile
 name resolution and column renaming are possible, and checks the actual gateway
 connection and execution path. Without `DBGW_TEST_POSTGRES_DSN`, that integration

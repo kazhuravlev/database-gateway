@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 15
     services:
       postgres:
-        image: postgres:16.15
+        image: postgres:16.16
         env:
           POSTGRES_PASSWORD: integration
           POSTGRES_DB: dbgw_test
