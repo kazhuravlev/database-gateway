@@ -11,8 +11,8 @@
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "esbuild": "^0.28.2",
-    "svelte": "^5.60.2",
-    "vite": "^8.4.2"
+    "svelte": "^5.61.1",
+    "vite": "^8.4.4"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

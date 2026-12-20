@@ -25,7 +25,7 @@ services:
       POSTGRES_PASSWORD: authentik
 
   authentik-server:
-    image: ghcr.io/goauthentik/server:2026.11.0
+    image: ghcr.io/goauthentik/server:2026.11.1
     depends_on:
       - authentik-postgres
     command:
@@ -34,6 +34,7 @@ services:
       - '127.0.0.1:9000:9000'
     environment:
       AUTHENTIK_SECRET_KEY: "dbgw-local-authentik-secret-key-please-change-in-prod"
+      AUTHENTIK_WEB__BASE_URL: "http://localhost:9000"
       AUTHENTIK_POSTGRESQL__HOST: authentik-postgres
       AUTHENTIK_POSTGRESQL__NAME: authentik
       AUTHENTIK_POSTGRESQL__USER: authentik
@@ -45,13 +46,14 @@ services:
       - './authentik-blueprint.yaml:/blueprints/custom/dbgw.yaml:ro'
 
   authentik-worker:
-    image: ghcr.io/goauthentik/server:2026.11.0
+    image: ghcr.io/goauthentik/server:2026.11.1
     depends_on:
       - authentik-postgres
     command:
       - worker
     environment:
       AUTHENTIK_SECRET_KEY: "dbgw-local-authentik-secret-key-please-change-in-prod"
+      AUTHENTIK_WEB__BASE_URL: "http://localhost:9000"
       AUTHENTIK_POSTGRESQL__HOST: authentik-postgres
       AUTHENTIK_POSTGRESQL__NAME: authentik
       AUTHENTIK_POSTGRESQL__USER: authentik
