@@ -38,7 +38,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify-tag:
+    name: Verify tag is on the default branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: kazhuravlev/verify-tag-on-branch@v1
+
   release-chart:
+    needs: verify-tag
     name: Package & Publish Helm Chart
     runs-on: ubuntu-latest
     env:

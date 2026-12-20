@@ -26,7 +26,16 @@ permissions:
   packages: write
 
 jobs:
+  verify-tag:
+    name: Verify tag is on the default branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: kazhuravlev/verify-tag-on-branch@v1
+
   release-artifacts:
+    needs: verify-tag
     name: Build Release Artifacts
     runs-on: ubuntu-latest
     steps:
@@ -65,6 +74,7 @@ jobs:
           CGO_ENABLED: 1
 
   docker-image:
+    needs: verify-tag
     name: Build amd64 image
     runs-on: ubuntu-latest
     steps:
