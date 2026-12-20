@@ -15,21 +15,37 @@ updates:
       - dependency-type: all
     patterns: ["*"]
     multi-ecosystem-group: dependencies
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: npm
     directory: /frontend
     patterns: ["*"]
     multi-ecosystem-group: dependencies
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directory: /
     patterns: ["*"]
     multi-ecosystem-group: dependencies
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: docker
     directory: /
     patterns: ["*"]
     multi-ecosystem-group: dependencies
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: docker-compose
     directories:
@@ -37,6 +53,10 @@ updates:
       - /example
     patterns: ["*"]
     multi-ecosystem-group: dependencies
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
     # PostgreSQL major upgrades require a separate data migration.
     ignore:
       - dependency-name: postgres
